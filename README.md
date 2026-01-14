@@ -6,10 +6,15 @@ A new Flutter project.
 
 This project is a starting point for a Flutter application.
 
-
 # App ScreenShot
-![Main App Screen: Neon-themed Flutter application interface displaying colorful glowing elements with a modern dark background and vibrant gradient accents](screenshots/screenshot.png)
 
+<p align="center">
+  <img src="screenshots/screenshot.png" width="300" alt="Main App Screen: Neon-themed Flutter application interface displaying colorful glowing elements with a modern dark background and vibrant gradient accents">
+</p>
+
+---
+
+### Resources
 A few resources to get you started if this is your first Flutter project:
 
 - [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
