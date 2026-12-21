@@ -1,19 +1,32 @@
 import 'package:flutter/material.dart';
+
+import '../../../../core/theme/neon_styles.dart';
+import '../../../../core/widgets/glass_panel.dart';
+import '../../../../core/widgets/neon_scaffold.dart';
+import '../demo_catalog.dart';
 import '../widgets/neon_pulse_button.dart';
 
 class NeonButtonScreen extends StatelessWidget {
   const NeonButtonScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("PULSE BUTTONS")),
-      body: const Center(
+    final accent = demoFor('/buttons').color;
+    return NeonScaffold(
+      title: 'Pulse Buttons',
+      accent: accent,
+      body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            NeonPulseButton(label: "SYSTEM START", color: Colors.cyanAccent),
-            SizedBox(height: 20),
-            NeonPulseButton(label: "EMERGENCY", color: Colors.redAccent),
+            const NeonPulseButton(
+              label: 'SYSTEM START',
+              color: NeonColors.cyan,
+            ),
+            const SizedBox(height: 28),
+            const NeonPulseButton(label: 'EMERGENCY', color: NeonColors.red),
+            const SizedBox(height: 56),
+            NeonCaption('The glow breathes on a 2 second loop', accent: accent),
           ],
         ),
       ),

@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_neon/features/neon_animations/presentation/widgets/swipeable_neon_card.dart';
+
+import '../../../../core/theme/neon_styles.dart';
+import '../../../../core/widgets/glass_panel.dart';
+import '../../../../core/widgets/neon_scaffold.dart';
+import '../widgets/swipeable_neon_card.dart';
 
 class SwipeableCardsScreen extends StatefulWidget {
   const SwipeableCardsScreen({super.key});
@@ -15,39 +19,43 @@ class _SwipeableCardsScreenState extends State<SwipeableCardsScreen> {
       'title': 'NEON SWIPED',
       'description':
           'Swipe this card in any direction to trigger actions. Feel the neon glow!',
-      'color': Colors.cyanAccent,
+      'color': NeonColors.cyan,
     },
     {
       'title': 'DIGITAL FLOW',
       'description': 'Experience smooth animations with each swipe gesture.',
-      'color': Colors.pinkAccent,
+      'color': NeonColors.pink,
     },
     {
       'title': 'ENERGY PULSE',
       'description': 'The neon glow intensifies as you interact with cards.',
-      'color': Colors.limeAccent,
+      'color': NeonColors.lime,
     },
     {
       'title': 'VOID SYNC',
       'description': 'Navigate through multiple cards with intuitive gestures.',
-      'color': Colors.purpleAccent,
+      'color': NeonColors.purple,
     },
   ];
 
+  Color get _accent => _cards[_currentIndex]['color'] as Color;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('SWIPEABLE CARDS'), centerTitle: true),
+    return NeonScaffold(
+      title: 'Swipe Cards',
+      accent: _accent,
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
+              const SizedBox(height: 12),
               Center(
                 child: SwipeableNeonCard(
                   title: _cards[_currentIndex]['title'],
                   description: _cards[_currentIndex]['description'],
-                  neonColor: _cards[_currentIndex]['color'],
+                  neonColor: _accent,
                   onSwipeLeft: () {
                     setState(() {
                       _currentIndex = (_currentIndex + 1) % _cards.length;
@@ -69,7 +77,7 @@ class _SwipeableCardsScreenState extends State<SwipeableCardsScreen> {
                   },
                 ),
               ),
-              const SizedBox(height: 60),
+              const SizedBox(height: 48),
               _buildIndicator(),
               const SizedBox(height: 40),
               _buildInstructions(),
@@ -83,42 +91,34 @@ class _SwipeableCardsScreenState extends State<SwipeableCardsScreen> {
   Widget _buildIndicator() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      children: List.generate(
-        _cards.length,
-        (index) => Container(
-          margin: const EdgeInsets.symmetric(horizontal: 8),
-          width: _currentIndex == index ? 24 : 12,
+      children: List.generate(_cards.length, (index) {
+        final active = _currentIndex == index;
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          margin: const EdgeInsets.symmetric(horizontal: 6),
+          width: active ? 28 : 12,
           height: 4,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(2),
-            color: _currentIndex == index ? Colors.cyanAccent : Colors.white30,
+            color: active ? _accent : Colors.white24,
+            boxShadow: active ? NeonStyles.neonGlow(_accent) : null,
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 
   Widget _buildInstructions() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
-        borderRadius: BorderRadius.circular(15),
-        color: Colors.white.withOpacity(0.03),
-      ),
+    return GlassPanel(
+      accent: _accent,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'SWIPE GESTURES',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 2,
-              color: Colors.cyanAccent,
-            ),
+            style: NeonStyles.display(size: 14, color: _accent),
           ),
-          const SizedBox(height: 15),
+          const SizedBox(height: 12),
           _buildGestureRow('← Swipe Left', 'Next Card'),
           _buildGestureRow('→ Swipe Right', 'Previous Card'),
           _buildGestureRow('↑ Swipe Up', 'Favorite'),
@@ -129,6 +129,7 @@ class _SwipeableCardsScreenState extends State<SwipeableCardsScreen> {
   }
 
   Widget _buildGestureRow(String gesture, String action) {
+    final textTheme = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
@@ -136,15 +137,18 @@ class _SwipeableCardsScreenState extends State<SwipeableCardsScreen> {
         children: [
           Text(
             gesture,
-            style: const TextStyle(
-              color: Colors.pinkAccent,
-              fontWeight: FontWeight.bold,
+            style: textTheme.bodyMedium?.copyWith(
+              color: NeonColors.textPrimary,
+              fontWeight: FontWeight.w700,
               letterSpacing: 1,
             ),
           ),
           Text(
             action,
-            style: const TextStyle(color: Colors.white70, letterSpacing: 1),
+            style: textTheme.bodyMedium?.copyWith(
+              color: NeonColors.textMuted,
+              letterSpacing: 1,
+            ),
           ),
         ],
       ),
@@ -152,17 +156,13 @@ class _SwipeableCardsScreenState extends State<SwipeableCardsScreen> {
   }
 
   void _showSwipeMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          message,
-          style: const TextStyle(letterSpacing: 2, fontWeight: FontWeight.bold),
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          duration: const Duration(milliseconds: 800),
         ),
-        duration: const Duration(milliseconds: 800),
-        backgroundColor: Colors.cyanAccent.withOpacity(0.8),
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      ),
-    );
+      );
   }
 }

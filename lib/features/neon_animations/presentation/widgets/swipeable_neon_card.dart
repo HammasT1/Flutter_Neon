@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:glass_kit/glass_kit.dart';
 
+import '../../../../core/theme/neon_styles.dart';
+
 class SwipeableNeonCard extends StatefulWidget {
   final String title;
   final String description;
@@ -14,7 +16,7 @@ class SwipeableNeonCard extends StatefulWidget {
     super.key,
     required this.title,
     required this.description,
-    this.neonColor = Colors.cyanAccent,
+    this.neonColor = NeonColors.cyan,
     this.onSwipeLeft,
     this.onSwipeRight,
     this.onSwipeUp,
@@ -118,9 +120,11 @@ class _SwipeableNeonCardState extends State<SwipeableNeonCard>
         builder: (context, child) {
           return Transform(
             transform: Matrix4.identity()
-              ..translate(
+              ..translateByDouble(
                 (_dragOffset.dx + _offsetAnimation.value.dx) * 100,
                 (_dragOffset.dy + _offsetAnimation.value.dy) * 100,
+                0,
+                1,
               )
               ..rotateZ(_rotationAnimation.value),
             alignment: Alignment.center,
@@ -129,13 +133,13 @@ class _SwipeableNeonCardState extends State<SwipeableNeonCard>
                 boxShadow: [
                   if (_isDragging)
                     BoxShadow(
-                      color: widget.neonColor.withOpacity(0.8),
+                      color: widget.neonColor.withValues(alpha: 0.8),
                       blurRadius: 20,
                       spreadRadius: 2,
                     )
                   else
                     BoxShadow(
-                      color: widget.neonColor.withOpacity(0.4),
+                      color: widget.neonColor.withValues(alpha: 0.4),
                       blurRadius: 10,
                       spreadRadius: 1,
                     ),
@@ -146,7 +150,7 @@ class _SwipeableNeonCardState extends State<SwipeableNeonCard>
                 width: 320,
                 borderRadius: BorderRadius.circular(20),
                 borderWidth: 2.5,
-                borderColor: widget.neonColor.withOpacity(0.7),
+                borderColor: widget.neonColor.withValues(alpha: 0.7),
                 child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(
@@ -155,19 +159,20 @@ class _SwipeableNeonCardState extends State<SwipeableNeonCard>
                     children: [
                       Text(
                         widget.title,
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 3,
-                          color: widget.neonColor,
-                        ),
+                        style:
+                            NeonStyles.display(
+                              size: 22,
+                              color: widget.neonColor,
+                            ).copyWith(
+                              shadows: NeonStyles.textGlow(widget.neonColor),
+                            ),
                       ),
                       Text(
                         widget.description,
                         style: const TextStyle(
-                          fontSize: 14,
-                          letterSpacing: 1,
-                          color: Colors.white70,
+                          fontSize: 15,
+                          letterSpacing: 0.5,
+                          color: NeonColors.textPrimary,
                           height: 1.6,
                         ),
                       ),
@@ -195,8 +200,8 @@ class _SwipeableNeonCardState extends State<SwipeableNeonCard>
         text,
         style: TextStyle(fontSize: 10, color: color, letterSpacing: 1),
       ),
-      backgroundColor: color.withOpacity(0.1),
-      side: BorderSide(color: color.withOpacity(0.5)),
+      backgroundColor: color.withValues(alpha: 0.1),
+      side: BorderSide(color: color.withValues(alpha: 0.5)),
     );
   }
 }

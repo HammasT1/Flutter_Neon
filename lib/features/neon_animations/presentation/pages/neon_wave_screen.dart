@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
+import '../../../../core/theme/neon_styles.dart';
+import '../../../../core/widgets/neon_scaffold.dart';
+import '../demo_catalog.dart';
+
 class NeonWaveScreen extends StatefulWidget {
   const NeonWaveScreen({super.key});
 
@@ -11,6 +15,12 @@ class NeonWaveScreen extends StatefulWidget {
 class _NeonWaveScreenState extends State<NeonWaveScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
+
+  static const _waveColors = [
+    NeonColors.cyan,
+    NeonColors.pink,
+    NeonColors.lime,
+  ];
 
   @override
   void initState() {
@@ -29,51 +39,33 @@ class _NeonWaveScreenState extends State<NeonWaveScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('WAVE ANIMATION'), centerTitle: true),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AnimatedBuilder(
-              animation: _animationController,
-              builder: (context, child) {
-                return CustomPaint(
-                  painter: WavePainter(
-                    progress: _animationController.value,
-                    color: Colors.cyanAccent,
-                  ),
-                  size: const Size(300, 200),
-                );
-              },
-            ),
-            const SizedBox(height: 40),
-            AnimatedBuilder(
-              animation: _animationController,
-              builder: (context, child) {
-                return CustomPaint(
-                  painter: WavePainter(
-                    progress: _animationController.value,
-                    color: Colors.pinkAccent,
-                  ),
-                  size: const Size(300, 200),
-                );
-              },
-            ),
-            const SizedBox(height: 40),
-            AnimatedBuilder(
-              animation: _animationController,
-              builder: (context, child) {
-                return CustomPaint(
-                  painter: WavePainter(
-                    progress: _animationController.value,
-                    color: Colors.limeAccent,
-                  ),
-                  size: const Size(300, 200),
-                );
-              },
-            ),
-          ],
+    return NeonScaffold(
+      title: 'Waves',
+      accent: demoFor('/waves').color,
+      // The waves share one controller, so a single builder repaints all three
+      // and they size themselves to the screen instead of a fixed 300x200.
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        child: RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: _animationController,
+            builder: (context, child) {
+              return Column(
+                children: [
+                  for (final color in _waveColors)
+                    Expanded(
+                      child: CustomPaint(
+                        painter: WavePainter(
+                          progress: _animationController.value,
+                          color: color,
+                        ),
+                        size: Size.infinite,
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
@@ -112,7 +104,7 @@ class WavePainter extends CustomPainter {
 
     // Draw glow effect
     final glowPaint = Paint()
-      ..color = color.withOpacity(0.3)
+      ..color = color.withValues(alpha: 0.3)
       ..strokeWidth = 8
       ..style = PaintingStyle.stroke
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
@@ -139,7 +131,7 @@ class WavePainter extends CustomPainter {
         Offset(x, y),
         12,
         Paint()
-          ..color = color.withOpacity(0.2)
+          ..color = color.withValues(alpha: 0.2)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
       );
     }

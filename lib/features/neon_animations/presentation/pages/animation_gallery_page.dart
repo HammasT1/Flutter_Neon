@@ -1,76 +1,225 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+
+import '../../../../core/theme/neon_styles.dart';
+import '../../../../core/widgets/glass_panel.dart';
+import '../../../../core/widgets/neon_scaffold.dart';
+import '../demo_catalog.dart';
 
 class AnimationGalleryPage extends StatelessWidget {
   const AnimationGalleryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("NEON LAB"), centerTitle: true),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            children: [
-              GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: 2,
-                crossAxisSpacing: 20,
-                mainAxisSpacing: 20,
-                children: [
-                  _card(context, "Buttons", Icons.ads_click, "/buttons"),
-                  _card(context, "Glass Card", Icons.credit_card, "/cards"),
-                  _card(
-                    context,
-                    "Swipeable Cards",
-                    Icons.touch_app,
-                    "/swipeable",
+    return NeonScaffold(
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final columns = width >= 1000
+              ? 4
+              : width >= 640
+              ? 3
+              : 2;
+
+          return CustomScrollView(
+            slivers: [
+              const SliverPadding(
+                padding: EdgeInsets.fromLTRB(20, 32, 20, 28),
+                sliver: SliverToBoxAdapter(child: _Header()),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                sliver: SliverGrid.builder(
+                  itemCount: neonDemos.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                    childAspectRatio: 0.82,
                   ),
-                  _card(context, "Scan Effect", Icons.qr_code_2, "/scan"),
-                  _card(context, "Liquid Energy", Icons.water_drop, "/energy"),
-                  _card(context, "Particles", Icons.blur_on, "/particles"),
-                  _card(context, "Waves", Icons.waves, "/waves"),
-                  _card(context, "Rings", Icons.circle, "/rings"),
-                ],
+                  itemBuilder: (context, i) => _DemoTile(demo: neonDemos[i])
+                      .animate(delay: (80 * i).ms)
+                      .fadeIn(duration: 450.ms)
+                      .slideY(begin: 0.15, curve: Curves.easeOutCubic),
+                ),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 28, 20, 32),
+                sliver: SliverToBoxAdapter(
+                  child: Text(
+                    'Tap a card to open it. Some demos react to touch and drag.',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: NeonColors.textMuted,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        ShaderMask(
+          blendMode: BlendMode.srcIn,
+          shaderCallback: (bounds) => const LinearGradient(
+            colors: [NeonColors.cyan, NeonColors.purple, NeonColors.pink],
+          ).createShader(bounds),
+          child: Text(
+            'NEON LAB',
+            textAlign: TextAlign.center,
+            style: NeonStyles.display(
+              size: 40,
+              weight: FontWeight.w900,
+              spacing: 8,
+            ).copyWith(shadows: NeonStyles.textGlow(Colors.white)),
+          ),
+        ).animate().fadeIn(duration: 600.ms).scaleXY(begin: 0.9),
+        const SizedBox(height: 12),
+        Text(
+          'Animation playground',
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            color: NeonColors.textMuted,
+            letterSpacing: 2,
+          ),
+        ),
+        const SizedBox(height: 16),
+        GlassPanel(
+          accent: NeonColors.green,
+          radius: 30,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: NeonColors.green,
+                      shape: BoxShape.circle,
+                      boxShadow: NeonStyles.neonGlow(NeonColors.green),
+                    ),
+                  )
+                  .animate(onPlay: (c) => c.repeat(reverse: true))
+                  .fade(begin: 1, end: 0.3, duration: 900.ms),
+              const SizedBox(width: 8),
+              Text(
+                '${neonDemos.length} EFFECTS ONLINE',
+                style: NeonStyles.display(
+                  size: 10,
+                  color: NeonColors.green,
+                  spacing: 2,
+                ),
               ),
             ],
           ),
         ),
-      ),
+      ],
     );
   }
+}
 
-  Widget _card(
-    BuildContext context,
-    String title,
-    IconData icon,
-    String route,
-  ) {
-    return InkWell(
-      onTap: route.isNotEmpty
-          ? () => Navigator.pushNamed(context, route)
-          : null,
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white10,
-          borderRadius: BorderRadius.circular(15),
-          border: Border.all(
-            color: Colors.cyanAccent.withOpacity(0.3),
-            width: 1,
-          ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 40, color: Colors.cyanAccent),
-            const SizedBox(height: 10),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(letterSpacing: 1),
+class _DemoTile extends StatefulWidget {
+  const _DemoTile({required this.demo});
+
+  final NeonDemo demo;
+
+  @override
+  State<_DemoTile> createState() => _DemoTileState();
+}
+
+class _DemoTileState extends State<_DemoTile> {
+  bool _hovered = false;
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final demo = widget.demo;
+    final active = _hovered || _pressed;
+
+    return Semantics(
+      button: true,
+      label: demo.title,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: GestureDetector(
+          onTapDown: (_) => setState(() => _pressed = true),
+          onTapUp: (_) => setState(() => _pressed = false),
+          onTapCancel: () => setState(() => _pressed = false),
+          onTap: () => Navigator.pushNamed(context, demo.route),
+          child: AnimatedScale(
+            scale: _pressed ? 0.97 : 1,
+            duration: const Duration(milliseconds: 120),
+            child: GlassPanel(
+              accent: demo.color,
+              glow: active ? 1 : 0.3,
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: demo.color.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: demo.color.withValues(alpha: 0.5),
+                      ),
+                      boxShadow: NeonStyles.neonGlow(
+                        demo.color,
+                        intensity: 0.5,
+                      ),
+                    ),
+                    child: Icon(demo.icon, color: demo.color, size: 22),
+                  ),
+                  const Spacer(),
+                  Text(
+                    demo.title.toUpperCase(),
+                    style: NeonStyles.display(size: 12, spacing: 1),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    demo.subtitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: NeonColors.textMuted,
+                      height: 1.3,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Text(
+                        'OPEN',
+                        style: NeonStyles.display(
+                          size: 9,
+                          color: demo.color,
+                          spacing: 2,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(Icons.arrow_forward, size: 12, color: demo.color),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );

@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
+import '../../../../core/theme/neon_styles.dart';
+import '../../../../core/widgets/glass_panel.dart';
+import '../../../../core/widgets/neon_scaffold.dart';
+import '../demo_catalog.dart';
+
 class NeonParticleScreen extends StatefulWidget {
   const NeonParticleScreen({super.key});
 
@@ -37,10 +42,10 @@ class _NeonParticleScreenState extends State<NeonParticleScreen>
           vy: (_random.nextDouble() - 0.5) * 4,
           size: _random.nextDouble() * 4 + 1,
           color: [
-            Colors.cyanAccent,
-            Colors.pinkAccent,
-            Colors.limeAccent,
-            Colors.purpleAccent,
+            NeonColors.cyan,
+            NeonColors.pink,
+            NeonColors.lime,
+            NeonColors.purple,
           ][_random.nextInt(4)],
         ),
       );
@@ -69,41 +74,37 @@ class _NeonParticleScreenState extends State<NeonParticleScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('PARTICLE FIELD'), centerTitle: true),
+    final accent = demoFor('/particles').color;
+    return NeonScaffold(
+      title: 'Particle Field',
+      accent: accent,
       body: Stack(
         children: [
-          Container(
-            color: Colors.black,
-            child: CustomPaint(
-              painter: ParticlePainter(_particles),
-              size: Size.infinite,
-            ),
+          Positioned.fill(
+            child: CustomPaint(painter: ParticlePainter(_particles)),
           ),
           Center(
-            child: Container(
-              padding: const EdgeInsets.all(30),
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.cyanAccent, width: 2),
-                borderRadius: BorderRadius.circular(15),
-                color: Colors.black.withOpacity(0.7),
-              ),
-              child: const Column(
+            child: GlassPanel(
+              accent: accent,
+              glow: 0.6,
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 28),
+              child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     'NEON PARTICLES',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 3,
-                      color: Colors.cyanAccent,
-                    ),
+                    style: NeonStyles.display(
+                      size: 22,
+                      color: accent,
+                    ).copyWith(shadows: NeonStyles.textGlow(accent)),
                   ),
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
                   Text(
                     'Floating particles animated',
-                    style: TextStyle(color: Colors.white70, letterSpacing: 1),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: NeonColors.textMuted,
+                      letterSpacing: 1,
+                    ),
                   ),
                 ],
               ),
@@ -150,7 +151,7 @@ class ParticlePainter extends CustomPainter {
         Offset(particle.x, particle.y),
         particle.size * 2,
         Paint()
-          ..color = particle.color.withOpacity(0.1)
+          ..color = particle.color.withValues(alpha: 0.1)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
       );
     }

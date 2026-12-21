@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/neon_styles.dart';
+
 class NeonPulseButton extends StatefulWidget {
   final String label;
   final Color color;
@@ -21,31 +23,47 @@ class _NeonPulseButtonState extends State<NeonPulseButton>
       vsync: this,
       duration: const Duration(seconds: 2),
     )..repeat(reverse: true);
-    _pulse = Tween<double>(begin: 2, end: 15).animate(_controller);
+    _pulse = Tween<double>(
+      begin: 2,
+      end: 15,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _pulse,
-      builder: (context, _) => Container(
+      builder: (context, child) => DecoratedBox(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           boxShadow: [
             BoxShadow(
-              color: widget.color.withOpacity(0.5),
+              color: widget.color.withValues(alpha: 0.5),
               blurRadius: _pulse.value,
               spreadRadius: _pulse.value / 2,
             ),
           ],
         ),
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.black,
-            side: BorderSide(color: widget.color),
+        child: child,
+      ),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: NeonColors.background,
+          foregroundColor: widget.color,
+          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 18),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
           ),
-          onPressed: () {},
-          child: Text(widget.label, style: TextStyle(color: widget.color)),
+          side: BorderSide(color: widget.color, width: 1.5),
+        ),
+        onPressed: () {},
+        child: Text(
+          widget.label,
+          style: NeonStyles.display(
+            size: 13,
+            color: widget.color,
+            spacing: 3,
+          ).copyWith(shadows: NeonStyles.textGlow(widget.color)),
         ),
       ),
     );

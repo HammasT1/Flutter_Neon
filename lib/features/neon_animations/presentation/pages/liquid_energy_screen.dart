@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
+import '../../../../core/theme/neon_styles.dart';
+import '../../../../core/widgets/glass_panel.dart';
+import '../../../../core/widgets/neon_scaffold.dart';
+import '../demo_catalog.dart';
+
 class LiquidEnergyScreen extends StatefulWidget {
   const LiquidEnergyScreen({super.key});
   @override
@@ -22,17 +27,31 @@ class _LiquidEnergyScreenState extends State<LiquidEnergyScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF020202),
+    final accent = demoFor('/energy').color;
+    return NeonScaffold(
+      title: 'Liquid Energy',
+      accent: accent,
       body: Center(
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) {
-            return CustomPaint(
-              painter: EnergyPainter(_controller.value),
-              size: const Size(250, 250),
-            );
-          },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _controller,
+                builder: (context, child) {
+                  return CustomPaint(
+                    painter: EnergyPainter(_controller.value),
+                    size: const Size(250, 250),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 56),
+            NeonCaption(
+              'Three arcs orbiting at different radii',
+              accent: accent,
+            ),
+          ],
         ),
       ),
     );
@@ -49,6 +68,8 @@ class EnergyPainter extends CustomPainter {
   final double progress;
   EnergyPainter(this.progress);
 
+  static const _colors = [NeonColors.blue, NeonColors.purple, NeonColors.cyan];
+
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
@@ -56,7 +77,7 @@ class EnergyPainter extends CustomPainter {
 
     for (int i = 0; i < 3; i++) {
       final paint = Paint()
-        ..color = [Colors.blue, Colors.purple, Colors.cyan][i].withOpacity(0.4)
+        ..color = _colors[i].withValues(alpha: 0.5)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 10
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 15);
@@ -73,5 +94,6 @@ class EnergyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(EnergyPainter oldDelegate) => true;
+  bool shouldRepaint(EnergyPainter oldDelegate) =>
+      oldDelegate.progress != progress;
 }

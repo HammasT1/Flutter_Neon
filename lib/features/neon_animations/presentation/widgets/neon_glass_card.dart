@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:glass_kit/glass_kit.dart';
 
+import '../../../../core/theme/neon_styles.dart';
+
 class NeonGlassCard extends StatefulWidget {
   const NeonGlassCard({super.key});
   @override
@@ -76,8 +78,8 @@ class _NeonGlassCardState extends State<NeonGlassCard>
                 decoration: BoxDecoration(
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.cyanAccent.withOpacity(
-                        0.3 + (_swipeAnimation.value.abs() * 0.4),
+                      color: NeonColors.cyan.withValues(
+                        alpha: 0.3 + (_swipeAnimation.value.abs() * 0.4),
                       ),
                       blurRadius: 15 + (_swipeAnimation.value.abs() * 10),
                       spreadRadius: 2,
@@ -89,11 +91,14 @@ class _NeonGlassCardState extends State<NeonGlassCard>
                   width: 320,
                   borderRadius: BorderRadius.circular(20),
                   borderWidth: 2,
-                  borderColor: Colors.cyanAccent.withOpacity(0.5),
-                  child: const Center(
+                  borderColor: NeonColors.cyan.withValues(alpha: 0.5),
+                  child: Center(
                     child: Text(
                       "NEON CORE",
-                      style: TextStyle(fontSize: 24, letterSpacing: 5),
+                      style: NeonStyles.display(
+                        size: 24,
+                        spacing: 5,
+                      ).copyWith(shadows: NeonStyles.textGlow(NeonColors.cyan)),
                     ),
                   ),
                 ),

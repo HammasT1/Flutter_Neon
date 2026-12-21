@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
+import '../../../../core/theme/neon_styles.dart';
+import '../../../../core/widgets/glass_panel.dart';
+import '../../../../core/widgets/neon_scaffold.dart';
+import '../demo_catalog.dart';
+
 class NeonRingScreen extends StatefulWidget {
   const NeonRingScreen({super.key});
 
@@ -29,32 +34,29 @@ class _NeonRingScreenState extends State<NeonRingScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('NEON RINGS'), centerTitle: true),
+    final accent = demoFor('/rings').color;
+    return NeonScaffold(
+      title: 'Neon Rings',
+      accent: accent,
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            AnimatedBuilder(
-              animation: _animationController,
-              builder: (context, child) {
-                return CustomPaint(
-                  painter: RingPainter(progress: _animationController.value),
-                  size: const Size(300, 300),
-                );
-              },
+            RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _animationController,
+                builder: (context, child) {
+                  return CustomPaint(
+                    painter: RingPainter(progress: _animationController.value),
+                    size: const Size(300, 300),
+                  );
+                },
+              ),
             ),
             const SizedBox(height: 50),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.pinkAccent, width: 1.5),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Text(
-                'Expanding neon rings with pulse effect',
-                style: TextStyle(color: Colors.pinkAccent, letterSpacing: 1),
-              ),
+            NeonCaption(
+              'Expanding neon rings with pulse effect',
+              accent: accent,
             ),
           ],
         ),
@@ -86,7 +88,7 @@ class RingPainter extends CustomPainter {
         center,
         radius1,
         Paint()
-          ..color = Colors.cyanAccent.withOpacity(opacity1 * 0.8)
+          ..color = NeonColors.cyan.withValues(alpha: opacity1 * 0.8)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
@@ -100,7 +102,7 @@ class RingPainter extends CustomPainter {
         center,
         radius2,
         Paint()
-          ..color = Colors.pinkAccent.withOpacity(opacity2 * 0.6)
+          ..color = NeonColors.pink.withValues(alpha: opacity2 * 0.6)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2),
@@ -113,7 +115,7 @@ class RingPainter extends CustomPainter {
       center,
       pulseRadius,
       Paint()
-        ..color = Colors.cyanAccent
+        ..color = NeonColors.cyan
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
     );
 
@@ -122,7 +124,7 @@ class RingPainter extends CustomPainter {
       center,
       pulseRadius * 1.5,
       Paint()
-        ..color = Colors.cyanAccent.withOpacity(0.2)
+        ..color = NeonColors.cyan.withValues(alpha: 0.2)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
     );
   }

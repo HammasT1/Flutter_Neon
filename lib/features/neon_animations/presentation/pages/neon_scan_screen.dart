@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+
+import '../../../../core/theme/neon_styles.dart';
+import '../../../../core/widgets/neon_scaffold.dart';
+import '../demo_catalog.dart';
 import '../widgets/neon_glass_card.dart';
 
 class NeonScanScreen extends StatelessWidget {
@@ -7,26 +11,24 @@ class NeonScanScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(
-        title: const Text("BIO-SCANNER"),
-        backgroundColor: Colors.transparent,
-      ),
+    final accent = demoFor('/scan').color;
+    return NeonScaffold(
+      title: 'Bio Scanner',
+      accent: accent,
       body: Center(
         child: Stack(
           alignment: Alignment.center,
           children: [
             const NeonGlassCard(), // Reusing our tilt card
-            // The Scanning Laser Line
+            // The scanning laser line
             Container(
                   width: 340,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Colors.greenAccent,
+                    color: accent,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.greenAccent.withOpacity(0.8),
+                        color: accent.withValues(alpha: 0.8),
                         blurRadius: 20,
                         spreadRadius: 2,
                       ),
@@ -47,12 +49,13 @@ class NeonScanScreen extends StatelessWidget {
             Positioned(
               bottom: 100,
               child:
-                  const Text(
-                        "ANALYZING ENCRYPTION...",
-                        style: TextStyle(
-                          color: Colors.greenAccent,
-                          fontSize: 12,
-                        ),
+                  Text(
+                        'ANALYZING ENCRYPTION...',
+                        style: NeonStyles.display(
+                          size: 12,
+                          color: accent,
+                          spacing: 3,
+                        ).copyWith(shadows: NeonStyles.textGlow(accent)),
                       )
                       .animate(onPlay: (c) => c.repeat())
                       .shimmer(duration: 1.5.seconds),
