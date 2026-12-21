@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/theme/app_theme.dart';
 import 'features/neon_animations/presentation/pages/animation_gallery_page.dart';
 import 'features/neon_animations/presentation/pages/liquid_energy_screen.dart';
+import 'features/neon_animations/presentation/pages/neon_background_screen.dart';
 import 'features/neon_animations/presentation/pages/neon_button_screen.dart';
 import 'features/neon_animations/presentation/pages/neon_glass_card_screen.dart';
 import 'features/neon_animations/presentation/pages/neon_particle_screen.dart';
@@ -34,6 +35,7 @@ class MyApp extends StatelessWidget {
         '/particles': (context) => const NeonParticleScreen(),
         '/waves': (context) => const NeonWaveScreen(),
         '/rings': (context) => const NeonRingScreen(),
+        '/void': (context) => const NeonBackgroundScreen(),
       },
     );
   }

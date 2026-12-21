@@ -76,6 +76,13 @@ const List<NeonDemo> neonDemos = [
     route: '/rings',
     color: NeonColors.pink,
   ),
+  NeonDemo(
+    title: 'Void Drift',
+    subtitle: 'Stars streaking past at three depths',
+    icon: Icons.auto_awesome,
+    route: '/void',
+    color: NeonColors.yellow,
+  ),
 ];
 
 NeonDemo demoFor(String route) => neonDemos.firstWhere((d) => d.route == route);

@@ -57,13 +57,17 @@ class _NeonAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: canPop
           ? Padding(
               padding: const EdgeInsets.only(left: 8),
-              child: IconButton(
-                tooltip: 'Back',
-                onPressed: () => Navigator.of(context).maybePop(),
-                icon: Icon(Icons.arrow_back_ios_new, size: 16, color: accent),
-                style: IconButton.styleFrom(
-                  backgroundColor: Colors.white.withValues(alpha: 0.05),
-                  side: BorderSide(color: accent.withValues(alpha: 0.4)),
+              // Center keeps the button round; the leading slot is taller
+              // than it is wide and would otherwise stretch it into an oval.
+              child: Center(
+                child: IconButton(
+                  tooltip: 'Back',
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: Icon(Icons.arrow_back_ios_new, size: 16, color: accent),
+                  style: IconButton.styleFrom(
+                    backgroundColor: Colors.white.withValues(alpha: 0.05),
+                    side: BorderSide(color: accent.withValues(alpha: 0.4)),
+                  ),
                 ),
               ),
             )

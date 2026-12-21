@@ -17,6 +17,7 @@ class NeonColors {
   static const Color green = Color(0xFF39FF88);
   static const Color orange = Color(0xFFFF9F1C);
   static const Color red = Color(0xFFFF3B5C);
+  static const Color yellow = Color(0xFFFFE14D);
 
   static const Color textPrimary = Color(0xFFE9F1FF);
   static const Color textMuted = Color(0xFF8A93B2);
