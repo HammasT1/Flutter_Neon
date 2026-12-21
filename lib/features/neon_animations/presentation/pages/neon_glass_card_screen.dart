@@ -12,7 +12,8 @@ class NeonGlassCardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = demoFor('/cards').color;
     return NeonScaffold(
-      title: 'Glass Card',
+      title: demoFor('/cards').title,
+      heroTag: '/cards',
       accent: accent,
       body: Center(
         child: Column(

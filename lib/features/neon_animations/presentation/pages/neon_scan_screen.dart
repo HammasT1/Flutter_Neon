@@ -13,7 +13,8 @@ class NeonScanScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = demoFor('/scan').color;
     return NeonScaffold(
-      title: 'Bio Scanner',
+      title: demoFor('/scan').title,
+      heroTag: '/scan',
       accent: accent,
       body: Center(
         child: Stack(

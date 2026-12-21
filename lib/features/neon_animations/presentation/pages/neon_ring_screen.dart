@@ -36,7 +36,8 @@ class _NeonRingScreenState extends State<NeonRingScreen>
   Widget build(BuildContext context) {
     final accent = demoFor('/rings').color;
     return NeonScaffold(
-      title: 'Neon Rings',
+      title: demoFor('/rings').title,
+      heroTag: '/rings',
       accent: accent,
       body: Center(
         child: Column(

@@ -56,7 +56,7 @@ const List<NeonDemo> neonDemos = [
     color: NeonColors.purple,
   ),
   NeonDemo(
-    title: 'Particles',
+    title: 'Particle Field',
     subtitle: 'A drifting field of sparks',
     icon: Icons.blur_on,
     route: '/particles',
@@ -70,7 +70,7 @@ const List<NeonDemo> neonDemos = [
     color: NeonColors.lime,
   ),
   NeonDemo(
-    title: 'Rings',
+    title: 'Neon Rings',
     subtitle: 'Expanding pulse rings',
     icon: Icons.radio_button_checked,
     route: '/rings',

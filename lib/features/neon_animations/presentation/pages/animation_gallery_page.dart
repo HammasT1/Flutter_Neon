@@ -3,8 +3,10 @@ import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../core/theme/neon_styles.dart';
 import '../../../../core/widgets/glass_panel.dart';
+import '../../../../core/widgets/neon_hero_title.dart';
 import '../../../../core/widgets/neon_scaffold.dart';
 import '../demo_catalog.dart';
+import '../widgets/demo_preview.dart';
 
 class AnimationGalleryPage extends StatelessWidget {
   const AnimationGalleryPage({super.key});
@@ -35,7 +37,7 @@ class AnimationGalleryPage extends StatelessWidget {
                     crossAxisCount: columns,
                     crossAxisSpacing: 16,
                     mainAxisSpacing: 16,
-                    childAspectRatio: 0.82,
+                    childAspectRatio: 0.7,
                   ),
                   itemBuilder: (context, i) => _DemoTile(demo: neonDemos[i])
                       .animate(delay: (80 * i).ms)
@@ -170,25 +172,39 @@ class _DemoTileState extends State<_DemoTile> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: demo.color.withValues(alpha: 0.12),
+                  Expanded(
+                    child: ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: demo.color.withValues(alpha: 0.5),
-                      ),
-                      boxShadow: NeonStyles.neonGlow(
-                        demo.color,
-                        intensity: 0.5,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.3),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: demo.color.withValues(alpha: 0.2),
+                          ),
+                        ),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            DemoPreview(route: demo.route, color: demo.color),
+                            Positioned(
+                              top: 6,
+                              right: 6,
+                              child: Icon(
+                                demo.icon,
+                                size: 14,
+                                color: demo.color.withValues(alpha: 0.8),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    child: Icon(demo.icon, color: demo.color, size: 22),
                   ),
-                  const Spacer(),
-                  Text(
-                    demo.title.toUpperCase(),
+                  const SizedBox(height: 12),
+                  NeonHeroTitle(
+                    tag: demo.route,
+                    text: demo.title.toUpperCase(),
                     style: NeonStyles.display(size: 12, spacing: 1),
                   ),
                   const SizedBox(height: 6),

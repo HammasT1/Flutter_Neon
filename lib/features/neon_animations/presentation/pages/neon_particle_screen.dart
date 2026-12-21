@@ -76,7 +76,8 @@ class _NeonParticleScreenState extends State<NeonParticleScreen>
   Widget build(BuildContext context) {
     final accent = demoFor('/particles').color;
     return NeonScaffold(
-      title: 'Particle Field',
+      title: demoFor('/particles').title,
+      heroTag: '/particles',
       accent: accent,
       body: Stack(
         children: [

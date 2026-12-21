@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/neon_styles.dart';
 import 'neon_background.dart';
+import 'neon_hero_title.dart';
 
 /// Page shell used by every screen: animated background, glowing app bar and
 /// a back button. Leave [title] null for a page without an app bar.
@@ -12,9 +13,13 @@ class NeonScaffold extends StatelessWidget {
     required this.body,
     this.accent = NeonColors.cyan,
     this.actions,
+    this.heroTag,
   });
 
   final String? title;
+
+  /// When set, the title flies in from the home page tile with the same tag.
+  final Object? heroTag;
   final Widget body;
   final Color accent;
   final List<Widget>? actions;
@@ -26,7 +31,12 @@ class NeonScaffold extends StatelessWidget {
       extendBodyBehindAppBar: true,
       appBar: title == null
           ? null
-          : _NeonAppBar(title: title!, accent: accent, actions: actions),
+          : _NeonAppBar(
+              title: title!,
+              accent: accent,
+              actions: actions,
+              heroTag: heroTag,
+            ),
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -39,9 +49,15 @@ class NeonScaffold extends StatelessWidget {
 }
 
 class _NeonAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const _NeonAppBar({required this.title, required this.accent, this.actions});
+  const _NeonAppBar({
+    required this.title,
+    required this.accent,
+    this.actions,
+    this.heroTag,
+  });
 
   final String title;
+  final Object? heroTag;
   final Color accent;
   final List<Widget>? actions;
 
@@ -51,6 +67,10 @@ class _NeonAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final canPop = Navigator.of(context).canPop();
+    final titleStyle = NeonStyles.display(
+      size: 16,
+      spacing: 4,
+    ).copyWith(shadows: NeonStyles.textGlow(accent));
 
     return AppBar(
       automaticallyImplyLeading: false,
@@ -72,13 +92,14 @@ class _NeonAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             )
           : null,
-      title: Text(
-        title.toUpperCase(),
-        style: NeonStyles.display(
-          size: 16,
-          spacing: 4,
-        ).copyWith(shadows: NeonStyles.textGlow(accent)),
-      ),
+      title: heroTag == null
+          ? Text(title.toUpperCase(), style: titleStyle)
+          : NeonHeroTitle(
+              tag: heroTag!,
+              text: title.toUpperCase(),
+              style: titleStyle,
+              alignment: Alignment.center,
+            ),
       actions: actions,
       flexibleSpace: DecoratedBox(
         decoration: BoxDecoration(

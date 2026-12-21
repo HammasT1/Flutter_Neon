@@ -13,7 +13,8 @@ class NeonButtonScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = demoFor('/buttons').color;
     return NeonScaffold(
-      title: 'Pulse Buttons',
+      title: demoFor('/buttons').title,
+      heroTag: '/buttons',
       accent: accent,
       body: Center(
         child: Column(

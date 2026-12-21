@@ -29,7 +29,8 @@ class _LiquidEnergyScreenState extends State<LiquidEnergyScreen>
   Widget build(BuildContext context) {
     final accent = demoFor('/energy').color;
     return NeonScaffold(
-      title: 'Liquid Energy',
+      title: demoFor('/energy').title,
+      heroTag: '/energy',
       accent: accent,
       body: Center(
         child: Column(

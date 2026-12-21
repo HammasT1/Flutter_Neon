@@ -40,7 +40,8 @@ class _NeonWaveScreenState extends State<NeonWaveScreen>
   @override
   Widget build(BuildContext context) {
     return NeonScaffold(
-      title: 'Waves',
+      title: demoFor('/waves').title,
+      heroTag: '/waves',
       accent: demoFor('/waves').color,
       // The waves share one controller, so a single builder repaints all three
       // and they size themselves to the screen instead of a fixed 300x200.

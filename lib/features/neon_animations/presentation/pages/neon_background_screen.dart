@@ -43,7 +43,8 @@ class _NeonBackgroundScreenState extends State<NeonBackgroundScreen>
   Widget build(BuildContext context) {
     final accent = demoFor('/void').color;
     return NeonScaffold(
-      title: 'Void Drift',
+      title: demoFor('/void').title,
+      heroTag: '/void',
       accent: accent,
       body: Stack(
         children: [
