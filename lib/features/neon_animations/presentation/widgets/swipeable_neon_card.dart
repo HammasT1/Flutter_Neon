@@ -130,6 +130,8 @@ class _SwipeableNeonCardState extends State<SwipeableNeonCard>
             alignment: Alignment.center,
             child: Container(
               decoration: BoxDecoration(
+                // Match the card's corners so the glow isn't a square.
+                borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   if (_isDragging)
                     BoxShadow(

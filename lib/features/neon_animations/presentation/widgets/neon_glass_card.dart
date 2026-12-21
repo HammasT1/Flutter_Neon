@@ -76,6 +76,8 @@ class _NeonGlassCardState extends State<NeonGlassCard>
               alignment: Alignment.center,
               child: Container(
                 decoration: BoxDecoration(
+                  // Match the card's corners so the glow isn't a square.
+                  borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
                       color: NeonColors.cyan.withValues(

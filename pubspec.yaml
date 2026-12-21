@@ -1,5 +1,5 @@
 name: flutter_neon
-description: "A new Flutter project."
+description: "Neon Lab: a playground of glowing neon animations built with Flutter."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -66,6 +66,11 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # Orbitron and Exo 2, bundled so text renders offline and in tests.
+  # google_fonts finds them by file name (e.g. Orbitron-Bold.ttf).
+  assets:
+    - assets/google_fonts/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
