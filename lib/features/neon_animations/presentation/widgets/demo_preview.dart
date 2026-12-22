@@ -54,24 +54,28 @@ class _DemoPreviewState extends State<DemoPreview>
   @override
   Widget build(BuildContext context) {
     return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, _) => _frame(_controller.value),
-      ),
+      child:
+          _painted() ??
+          AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) => _frame(_controller.value),
+          ),
     );
   }
 
-  Widget _frame(double t) {
-    final color = widget.color;
+  /// Previews drawn by painters, which repaint from [_controller] directly
+  /// and so never rebuild. Null for previews made of widgets.
+  Widget? _painted() {
+    final c = _controller;
     switch (widget.route) {
       case '/rings':
         return _scaled(
           300,
           300,
-          CustomPaint(painter: RingPainter(progress: t)),
+          CustomPaint(painter: RingPainter(animation: c)),
         );
       case '/energy':
-        return _scaled(250, 250, CustomPaint(painter: EnergyPainter(t)));
+        return _scaled(250, 250, CustomPaint(painter: EnergyPainter(c)));
       case '/waves':
         return _scaled(
           300,
@@ -85,7 +89,7 @@ class _DemoPreviewState extends State<DemoPreview>
               ])
                 Expanded(
                   child: CustomPaint(
-                    painter: WavePainter(progress: t, color: c),
+                    painter: WavePainter(animation: _controller, color: c),
                     size: Size.infinite,
                   ),
                 ),
@@ -94,14 +98,23 @@ class _DemoPreviewState extends State<DemoPreview>
         );
       case '/particles':
         return CustomPaint(
-          painter: _DotsPainter(_dots, t, falling: false),
+          painter: _DotsPainter(_dots, c, falling: false),
           size: Size.infinite,
         );
       case '/void':
         return CustomPaint(
-          painter: _DotsPainter(_dots, t, falling: true, color: color),
+          painter: _DotsPainter(_dots, c, falling: true, color: widget.color),
           size: Size.infinite,
         );
+      default:
+        return null;
+    }
+  }
+
+  /// Previews built from widgets, rebuilt each frame at time [t].
+  Widget _frame(double t) {
+    final color = widget.color;
+    switch (widget.route) {
       case '/buttons':
         return Center(child: _pulseButton(t, color));
       case '/cards':
@@ -282,15 +295,17 @@ class _Dot {
 /// Glowing dots that either drift sideways (particles) or fall (stars).
 /// Speeds are whole numbers so every dot is back in place when the loop ends.
 class _DotsPainter extends CustomPainter {
-  _DotsPainter(this.dots, this.progress, {required this.falling, this.color});
+  _DotsPainter(this.dots, this.animation, {required this.falling, this.color})
+    : super(repaint: animation);
 
   final List<_Dot> dots;
-  final double progress;
+  final Animation<double> animation;
   final bool falling;
   final Color? color;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = animation.value;
     final glow = Paint()
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
     final core = Paint()..color = Colors.white;
@@ -317,5 +332,5 @@ class _DotsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_DotsPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.color != color;
+      oldDelegate.animation != animation || oldDelegate.color != color;
 }

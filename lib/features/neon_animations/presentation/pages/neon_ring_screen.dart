@@ -44,14 +44,9 @@ class _NeonRingScreenState extends State<NeonRingScreen>
           mainAxisSize: MainAxisSize.min,
           children: [
             RepaintBoundary(
-              child: AnimatedBuilder(
-                animation: _animationController,
-                builder: (context, child) {
-                  return CustomPaint(
-                    painter: RingPainter(progress: _animationController.value),
-                    size: const Size(300, 300),
-                  );
-                },
+              child: CustomPaint(
+                painter: RingPainter(animation: _animationController),
+                size: const Size(300, 300),
               ),
             ),
             const SizedBox(height: 50),
@@ -67,9 +62,11 @@ class _NeonRingScreenState extends State<NeonRingScreen>
 }
 
 class RingPainter extends CustomPainter {
-  final double progress;
+  // Repaints straight from the animation, so frames don't rebuild widgets.
+  RingPainter({required this.animation}) : super(repaint: animation);
 
-  RingPainter({required this.progress});
+  final Animation<double> animation;
+  double get progress => animation.value;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -132,5 +129,5 @@ class RingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(RingPainter oldDelegate) =>
-      oldDelegate.progress != progress;
+      oldDelegate.animation != animation;
 }

@@ -37,14 +37,9 @@ class _LiquidEnergyScreenState extends State<LiquidEnergyScreen>
           mainAxisSize: MainAxisSize.min,
           children: [
             RepaintBoundary(
-              child: AnimatedBuilder(
-                animation: _controller,
-                builder: (context, child) {
-                  return CustomPaint(
-                    painter: EnergyPainter(_controller.value),
-                    size: const Size(250, 250),
-                  );
-                },
+              child: CustomPaint(
+                painter: EnergyPainter(_controller),
+                size: const Size(250, 250),
               ),
             ),
             const SizedBox(height: 56),
@@ -66,8 +61,11 @@ class _LiquidEnergyScreenState extends State<LiquidEnergyScreen>
 }
 
 class EnergyPainter extends CustomPainter {
-  final double progress;
-  EnergyPainter(this.progress);
+  // Repaints straight from the animation, so frames don't rebuild widgets.
+  EnergyPainter(this.animation) : super(repaint: animation);
+
+  final Animation<double> animation;
+  double get progress => animation.value;
 
   static const _colors = [NeonColors.blue, NeonColors.purple, NeonColors.cyan];
 
@@ -96,5 +94,5 @@ class EnergyPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(EnergyPainter oldDelegate) =>
-      oldDelegate.progress != progress;
+      oldDelegate.animation != animation;
 }

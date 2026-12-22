@@ -1,5 +1,8 @@
-import 'package:flutter/material.dart';
 import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../../../../core/theme/neon_styles.dart';
 import '../../../../core/widgets/glass_panel.dart';
@@ -15,60 +18,29 @@ class NeonParticleScreen extends StatefulWidget {
 
 class _NeonParticleScreenState extends State<NeonParticleScreen>
     with SingleTickerProviderStateMixin {
-  late AnimationController _animationController;
-  final List<Particle> _particles = [];
-  final math.Random _random = math.Random();
+  /// Seconds since the screen opened. The painter listens to this, so each
+  /// frame repaints the particles without rebuilding any widgets.
+  final ValueNotifier<double> _seconds = ValueNotifier(0);
+
+  late final Ticker _ticker = createTicker(
+    (elapsed) => _seconds.value =
+        elapsed.inMicroseconds / Duration.microsecondsPerSecond,
+  );
+
+  // A fixed seed gives the same field every time, which lets screenshot tests
+  // cover this screen.
+  late final List<Particle> _particles = Particle.field(math.Random(42), 50);
 
   @override
   void initState() {
     super.initState();
-    _animationController = AnimationController(
-      duration: const Duration(seconds: 1),
-      vsync: this,
-    )..repeat();
-
-    _generateParticles();
-    _animationController.addListener(_updateParticles);
-  }
-
-  void _generateParticles() {
-    _particles.clear();
-    for (int i = 0; i < 50; i++) {
-      _particles.add(
-        Particle(
-          x: _random.nextDouble() * 400,
-          y: _random.nextDouble() * 800,
-          vx: (_random.nextDouble() - 0.5) * 4,
-          vy: (_random.nextDouble() - 0.5) * 4,
-          size: _random.nextDouble() * 4 + 1,
-          color: [
-            NeonColors.cyan,
-            NeonColors.pink,
-            NeonColors.lime,
-            NeonColors.purple,
-          ][_random.nextInt(4)],
-        ),
-      );
-    }
-  }
-
-  void _updateParticles() {
-    for (var particle in _particles) {
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-
-      // Wrap around screen
-      if (particle.x < 0) particle.x = 400;
-      if (particle.x > 400) particle.x = 0;
-      if (particle.y < 0) particle.y = 800;
-      if (particle.y > 800) particle.y = 0;
-    }
-    setState(() {});
+    _ticker.start();
   }
 
   @override
   void dispose() {
-    _animationController.dispose();
+    _ticker.dispose();
+    _seconds.dispose();
     super.dispose();
   }
 
@@ -82,7 +54,11 @@ class _NeonParticleScreenState extends State<NeonParticleScreen>
       body: Stack(
         children: [
           Positioned.fill(
-            child: CustomPaint(painter: ParticlePainter(_particles)),
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: ParticlePainter(_particles, _seconds),
+              ),
+            ),
           ),
           Center(
             child: GlassPanel(
@@ -117,11 +93,11 @@ class _NeonParticleScreenState extends State<NeonParticleScreen>
   }
 }
 
+/// One particle. Its position is worked out from the time, so nothing needs
+/// updating between frames and the speed doesn't depend on the frame rate.
+@immutable
 class Particle {
-  double x, y, vx, vy, size;
-  Color color;
-
-  Particle({
+  const Particle({
     required this.x,
     required this.y,
     required this.vx,
@@ -129,35 +105,73 @@ class Particle {
     required this.size,
     required this.color,
   });
+
+  /// Starting position, as a fraction of the screen's width and height.
+  final double x, y;
+
+  /// Speed in logical pixels per second.
+  final double vx, vy;
+
+  final double size;
+  final Color color;
+
+  static const _colors = [
+    NeonColors.cyan,
+    NeonColors.pink,
+    NeonColors.lime,
+    NeonColors.purple,
+  ];
+
+  static List<Particle> field(math.Random random, int count) => List.generate(
+    count,
+    (_) => Particle(
+      x: random.nextDouble(),
+      y: random.nextDouble(),
+      // Up to 2 pixels per frame at 60 fps in each direction, as before.
+      vx: (random.nextDouble() - 0.5) * 240,
+      vy: (random.nextDouble() - 0.5) * 240,
+      size: random.nextDouble() * 4 + 1,
+      color: _colors[random.nextInt(_colors.length)],
+    ),
+  );
+
+  /// Where the particle is after [seconds], wrapping around the edges of an
+  /// area of [size].
+  Offset positionAt(double seconds, Size size) => Offset(
+    (x * size.width + vx * seconds) % size.width,
+    (y * size.height + vy * seconds) % size.height,
+  );
 }
 
 class ParticlePainter extends CustomPainter {
-  final List<Particle> particles;
+  ParticlePainter(this.particles, this.seconds) : super(repaint: seconds);
 
-  ParticlePainter(this.particles);
+  final List<Particle> particles;
+  final ValueListenable<double> seconds;
+
+  // Reused for every particle and frame instead of two new Paints each time.
+  final Paint _core = Paint()
+    ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
+  final Paint _glow = Paint()
+    ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
 
   @override
   void paint(Canvas canvas, Size size) {
-    for (var particle in particles) {
-      canvas.drawCircle(
-        Offset(particle.x, particle.y),
-        particle.size,
-        Paint()
-          ..color = particle.color
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
-      );
+    if (size.isEmpty) return;
+    final t = seconds.value;
 
-      // Draw glow effect
-      canvas.drawCircle(
-        Offset(particle.x, particle.y),
-        particle.size * 2,
-        Paint()
-          ..color = particle.color.withValues(alpha: 0.1)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
-      );
+    for (final particle in particles) {
+      final center = particle.positionAt(t, size);
+
+      _core.color = particle.color;
+      canvas.drawCircle(center, particle.size, _core);
+
+      _glow.color = particle.color.withValues(alpha: 0.1);
+      canvas.drawCircle(center, particle.size * 2, _glow);
     }
   }
 
   @override
-  bool shouldRepaint(ParticlePainter oldDelegate) => true;
+  bool shouldRepaint(ParticlePainter oldDelegate) =>
+      oldDelegate.particles != particles || oldDelegate.seconds != seconds;
 }

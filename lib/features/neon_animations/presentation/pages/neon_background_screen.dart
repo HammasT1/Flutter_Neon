@@ -20,7 +20,9 @@ class _NeonBackgroundScreenState extends State<NeonBackgroundScreen>
     duration: const Duration(seconds: 10),
   )..repeat();
 
-  final Random _random = Random();
+  // A fixed seed gives the same starfield every time, which lets screenshot
+  // tests cover this screen.
+  final Random _random = Random(7);
 
   // Speed is a whole number so every star lines up again when the controller
   // loops, which keeps the animation seamless.

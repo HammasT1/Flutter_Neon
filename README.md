@@ -48,8 +48,11 @@ flutter test
 
 - **Navigation:** opens every effect from its gallery tile and comes back.
 - **Catalog:** every tile has its own route, and every route has a tile.
-- **Screenshots (golden tests):** compare the gallery and five effects
+- **Screenshots (golden tests):** compare the gallery and seven effects
   against the images in [test/goldens/](test/goldens/).
+- **Performance:** animated screens must repaint without rebuilding widgets.
+  The test counts rebuilds over one second of animation, and the budget is
+  zero for every painter-driven screen.
 
 After an intended UI change, the screenshot tests fail until you refresh
 the images:

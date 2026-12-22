@@ -43,29 +43,24 @@ class _NeonWaveScreenState extends State<NeonWaveScreen>
       title: demoFor('/waves').title,
       heroTag: '/waves',
       accent: demoFor('/waves').color,
-      // The waves share one controller, so a single builder repaints all three
-      // and they size themselves to the screen instead of a fixed 300x200.
+      // The waves size themselves to the screen instead of a fixed 300x200,
+      // and repaint from the shared controller without rebuilding.
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         child: RepaintBoundary(
-          child: AnimatedBuilder(
-            animation: _animationController,
-            builder: (context, child) {
-              return Column(
-                children: [
-                  for (final color in _waveColors)
-                    Expanded(
-                      child: CustomPaint(
-                        painter: WavePainter(
-                          progress: _animationController.value,
-                          color: color,
-                        ),
-                        size: Size.infinite,
-                      ),
+          child: Column(
+            children: [
+              for (final color in _waveColors)
+                Expanded(
+                  child: CustomPaint(
+                    painter: WavePainter(
+                      animation: _animationController,
+                      color: color,
                     ),
-                ],
-              );
-            },
+                    size: Size.infinite,
+                  ),
+                ),
+            ],
           ),
         ),
       ),
@@ -74,10 +69,13 @@ class _NeonWaveScreenState extends State<NeonWaveScreen>
 }
 
 class WavePainter extends CustomPainter {
-  final double progress;
-  final Color color;
+  // Repaints straight from the animation, so frames don't rebuild widgets.
+  WavePainter({required this.animation, required this.color})
+    : super(repaint: animation);
 
-  WavePainter({required this.progress, required this.color});
+  final Animation<double> animation;
+  final Color color;
+  double get progress => animation.value;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -140,5 +138,5 @@ class WavePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(WavePainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.color != color;
+      oldDelegate.animation != animation || oldDelegate.color != color;
 }

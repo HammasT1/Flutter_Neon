@@ -18,9 +18,17 @@ void main() {
     );
   });
 
-  // Demos whose frames depend only on the clock. Particles, Void Drift and
-  // Swipe Cards use unseeded randomness or images, so they're left out.
-  for (final route in ['/buttons', '/rings', '/waves', '/energy', '/scan']) {
+  // Demos whose frames depend only on the clock. Swipe Cards is left out:
+  // its frosted glass texture is an image that loads outside the test clock.
+  for (final route in [
+    '/buttons',
+    '/rings',
+    '/waves',
+    '/energy',
+    '/scan',
+    '/particles',
+    '/void',
+  ]) {
     testWidgets('demo $route', (tester) async {
       await pumpApp(tester);
       await openRoute(tester, route);
