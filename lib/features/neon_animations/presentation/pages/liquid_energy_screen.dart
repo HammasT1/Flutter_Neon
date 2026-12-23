@@ -3,8 +3,8 @@ import 'dart:math' as math;
 
 import '../../../../core/theme/neon_styles.dart';
 import '../../../../core/widgets/glass_panel.dart';
-import '../../../../core/widgets/neon_scaffold.dart';
 import '../demo_catalog.dart';
+import '../widgets/demo_scaffold.dart';
 
 class LiquidEnergyScreen extends StatefulWidget {
   const LiquidEnergyScreen({super.key});
@@ -28,10 +28,8 @@ class _LiquidEnergyScreenState extends State<LiquidEnergyScreen>
   @override
   Widget build(BuildContext context) {
     final accent = demoFor('/energy').color;
-    return NeonScaffold(
-      title: demoFor('/energy').title,
-      heroTag: '/energy',
-      accent: accent,
+    return DemoScaffold(
+      route: '/energy',
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

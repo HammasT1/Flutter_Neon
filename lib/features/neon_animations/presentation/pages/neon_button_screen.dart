@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/neon_styles.dart';
 import '../../../../core/widgets/glass_panel.dart';
-import '../../../../core/widgets/neon_scaffold.dart';
 import '../demo_catalog.dart';
 import '../widgets/neon_pulse_button.dart';
+import '../widgets/demo_scaffold.dart';
 
 class NeonButtonScreen extends StatelessWidget {
   const NeonButtonScreen({super.key});
@@ -12,10 +12,8 @@ class NeonButtonScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = demoFor('/buttons').color;
-    return NeonScaffold(
-      title: demoFor('/buttons').title,
-      heroTag: '/buttons',
-      accent: accent,
+    return DemoScaffold(
+      route: '/buttons',
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

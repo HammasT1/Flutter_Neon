@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../core/theme/neon_styles.dart';
-import '../../../../core/widgets/neon_scaffold.dart';
 import '../demo_catalog.dart';
 import '../widgets/neon_glass_card.dart';
+import '../widgets/demo_scaffold.dart';
 
 class NeonScanScreen extends StatelessWidget {
   const NeonScanScreen({super.key});
@@ -12,10 +12,8 @@ class NeonScanScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = demoFor('/scan').color;
-    return NeonScaffold(
-      title: demoFor('/scan').title,
-      heroTag: '/scan',
-      accent: accent,
+    return DemoScaffold(
+      route: '/scan',
       body: Center(
         child: Stack(
           alignment: Alignment.center,

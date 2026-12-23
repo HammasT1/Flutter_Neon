@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/glass_panel.dart';
-import '../../../../core/widgets/neon_scaffold.dart';
 import '../demo_catalog.dart';
 import '../widgets/neon_glass_card.dart';
+import '../widgets/demo_scaffold.dart';
 
 class NeonGlassCardScreen extends StatelessWidget {
   const NeonGlassCardScreen({super.key});
@@ -11,10 +11,8 @@ class NeonGlassCardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = demoFor('/cards').color;
-    return NeonScaffold(
-      title: demoFor('/cards').title,
-      heroTag: '/cards',
-      accent: accent,
+    return DemoScaffold(
+      route: '/cards',
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

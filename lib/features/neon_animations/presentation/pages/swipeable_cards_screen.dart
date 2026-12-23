@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/neon_styles.dart';
 import '../../../../core/widgets/glass_panel.dart';
-import '../../../../core/widgets/neon_scaffold.dart';
-import '../demo_catalog.dart';
 import '../widgets/swipeable_neon_card.dart';
+import '../widgets/demo_scaffold.dart';
 
 class SwipeableCardsScreen extends StatefulWidget {
   const SwipeableCardsScreen({super.key});
@@ -43,9 +42,8 @@ class _SwipeableCardsScreenState extends State<SwipeableCardsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return NeonScaffold(
-      title: demoFor('/swipeable').title,
-      heroTag: '/swipeable',
+    return DemoScaffold(
+      route: '/swipeable',
       accent: _accent,
       body: SingleChildScrollView(
         child: Padding(

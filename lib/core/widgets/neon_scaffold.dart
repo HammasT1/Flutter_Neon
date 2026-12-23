@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/neon_styles.dart';
 import 'neon_background.dart';
 import 'neon_hero_title.dart';
+import 'neon_icon_button.dart';
 
 /// Page shell used by every screen: animated background, glowing app bar and
 /// a back button. Leave [title] null for a page without an app bar.
@@ -77,18 +78,11 @@ class _NeonAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: canPop
           ? Padding(
               padding: const EdgeInsets.only(left: 8),
-              // Center keeps the button round; the leading slot is taller
-              // than it is wide and would otherwise stretch it into an oval.
-              child: Center(
-                child: IconButton(
-                  tooltip: 'Back',
-                  onPressed: () => Navigator.of(context).maybePop(),
-                  icon: Icon(Icons.arrow_back_ios_new, size: 16, color: accent),
-                  style: IconButton.styleFrom(
-                    backgroundColor: Colors.white.withValues(alpha: 0.05),
-                    side: BorderSide(color: accent.withValues(alpha: 0.4)),
-                  ),
-                ),
+              child: NeonIconButton(
+                icon: Icons.arrow_back_ios_new,
+                tooltip: 'Back',
+                accent: accent,
+                onPressed: () => Navigator.of(context).maybePop(),
               ),
             )
           : null,

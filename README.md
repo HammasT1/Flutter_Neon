@@ -4,7 +4,9 @@
 
 A Flutter playground of glowing neon animations. Nine effects, each drawn with
 `CustomPainter` or composed from widgets, share one dark cyberpunk theme, a
-gallery with live previews, and title transitions between pages.
+gallery with live previews, and title transitions between pages. Every
+effect has a **View code** button that shows its real source, highlighted,
+with one-tap copy.
 
 <p align="center">
   <img src="screenshots/gallery.gif" width="260" alt="Scrolling through the Neon Lab gallery: glowing tiles, each playing a small live preview of its effect">
@@ -75,30 +77,35 @@ images as `golden-failures`.
 lib/
 ├── main.dart                     # App entry, routes, font setup
 ├── core/
+│   ├── code/                     # Dart syntax highlighter for the View code sheet
 │   ├── theme/                    # Colors, text styles, app theme, page transition
 │   └── widgets/                  # NeonScaffold, animated background, glass panels, hero title
 └── features/neon_animations/presentation/
     ├── demo_catalog.dart         # The list of effects shown in the gallery
     ├── pages/                    # Gallery and one screen per effect
-    └── widgets/                  # Cards, buttons and the gallery's live previews
+    └── widgets/                  # DemoScaffold, code sheet, cards, buttons, live previews
 ```
 
 ## Adding an effect
 
-1. Create a screen in `pages/` and wrap it in `NeonScaffold`, passing
-   `title: demoFor('/your-route').title` and `heroTag: '/your-route'` so the
-   title flies in from the gallery.
+1. Create a screen in `pages/` and wrap it in `DemoScaffold(route:
+   '/your-route', ...)`. That gives it the title, accent color, the title
+   flight from the gallery and the View code button.
 2. Add a `NeonDemo` entry to `demo_catalog.dart` with a title, subtitle, icon,
-   route and accent color.
+   route, accent color and `sources`: the files the View code sheet shows,
+   with the effect itself first. Files in `pages/` and `widgets/` are bundled
+   automatically.
 3. Register the route in `appRoutes` in `main.dart`.
 4. Add a case for the route in `DemoPreview` to give the tile a live preview.
 
-The catalog tests fail if a tile and a route don't match, and the navigation
-test picks up the new tile automatically.
+The catalog tests fail if a tile and a route don't match, the code sheet
+tests fail if a source file isn't bundled, and the navigation test picks up
+the new tile automatically.
 
 ## Fonts
 
-[Orbitron](https://github.com/theleagueof/orbitron) and
-[Exo 2](https://github.com/googlefonts/Exo-2.0) are bundled in
+[Orbitron](https://github.com/theleagueof/orbitron),
+[Exo 2](https://github.com/googlefonts/Exo-2.0) and
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) are bundled in
 `assets/google_fonts/` under the SIL Open Font License 1.1. Their licenses
 appear on the app's license page.

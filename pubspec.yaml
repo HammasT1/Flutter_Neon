@@ -67,10 +67,13 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # Orbitron and Exo 2, bundled so text renders offline and in tests.
+  # Orbitron, Exo 2 and JetBrains Mono, bundled so text renders offline and in tests.
   # google_fonts finds them by file name (e.g. Orbitron-Bold.ttf).
   assets:
     - assets/google_fonts/
+    # The demos' own source, shown by each demo's "View code" sheet.
+    - lib/features/neon_animations/presentation/pages/
+    - lib/features/neon_animations/presentation/widgets/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

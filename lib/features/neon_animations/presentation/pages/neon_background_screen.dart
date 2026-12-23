@@ -3,8 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/neon_styles.dart';
-import '../../../../core/widgets/neon_scaffold.dart';
 import '../demo_catalog.dart';
+import '../widgets/demo_scaffold.dart';
 
 class NeonBackgroundScreen extends StatefulWidget {
   const NeonBackgroundScreen({super.key});
@@ -44,10 +44,8 @@ class _NeonBackgroundScreenState extends State<NeonBackgroundScreen>
   @override
   Widget build(BuildContext context) {
     final accent = demoFor('/void').color;
-    return NeonScaffold(
-      title: demoFor('/void').title,
-      heroTag: '/void',
-      accent: accent,
+    return DemoScaffold(
+      route: '/void',
       body: Stack(
         children: [
           Positioned.fill(

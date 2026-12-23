@@ -6,8 +6,8 @@ import 'package:flutter/scheduler.dart';
 
 import '../../../../core/theme/neon_styles.dart';
 import '../../../../core/widgets/glass_panel.dart';
-import '../../../../core/widgets/neon_scaffold.dart';
 import '../demo_catalog.dart';
+import '../widgets/demo_scaffold.dart';
 
 class NeonParticleScreen extends StatefulWidget {
   const NeonParticleScreen({super.key});
@@ -47,10 +47,8 @@ class _NeonParticleScreenState extends State<NeonParticleScreen>
   @override
   Widget build(BuildContext context) {
     final accent = demoFor('/particles').color;
-    return NeonScaffold(
-      title: demoFor('/particles').title,
-      heroTag: '/particles',
-      accent: accent,
+    return DemoScaffold(
+      route: '/particles',
       body: Stack(
         children: [
           Positioned.fill(

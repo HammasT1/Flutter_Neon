@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:math' as math;
 
 import '../../../../core/theme/neon_styles.dart';
-import '../../../../core/widgets/neon_scaffold.dart';
-import '../demo_catalog.dart';
+import '../widgets/demo_scaffold.dart';
 
 class NeonWaveScreen extends StatefulWidget {
   const NeonWaveScreen({super.key});
@@ -39,10 +38,8 @@ class _NeonWaveScreenState extends State<NeonWaveScreen>
 
   @override
   Widget build(BuildContext context) {
-    return NeonScaffold(
-      title: demoFor('/waves').title,
-      heroTag: '/waves',
-      accent: demoFor('/waves').color,
+    return DemoScaffold(
+      route: '/waves',
       // The waves size themselves to the screen instead of a fixed 300x200,
       // and repaint from the shared controller without rebuilding.
       body: Padding(

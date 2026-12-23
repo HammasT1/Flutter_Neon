@@ -9,6 +9,7 @@ class NeonDemo {
     required this.icon,
     required this.route,
     required this.color,
+    required this.sources,
   });
 
   final String title;
@@ -16,6 +17,10 @@ class NeonDemo {
   final IconData icon;
   final String route;
   final Color color;
+
+  /// The demo's source files, relative to the presentation folder, with the
+  /// effect itself first. Shown by the "View code" sheet.
+  final List<String> sources;
 }
 
 /// Every demo shown on the home page, in display order.
@@ -26,6 +31,10 @@ const List<NeonDemo> neonDemos = [
     icon: Icons.ads_click,
     route: '/buttons',
     color: NeonColors.red,
+    sources: [
+      'widgets/neon_pulse_button.dart',
+      'pages/neon_button_screen.dart',
+    ],
   ),
   NeonDemo(
     title: 'Glass Card',
@@ -33,6 +42,10 @@ const List<NeonDemo> neonDemos = [
     icon: Icons.credit_card,
     route: '/cards',
     color: NeonColors.blue,
+    sources: [
+      'widgets/neon_glass_card.dart',
+      'pages/neon_glass_card_screen.dart',
+    ],
   ),
   NeonDemo(
     title: 'Swipe Cards',
@@ -40,6 +53,10 @@ const List<NeonDemo> neonDemos = [
     icon: Icons.touch_app,
     route: '/swipeable',
     color: NeonColors.cyan,
+    sources: [
+      'widgets/swipeable_neon_card.dart',
+      'pages/swipeable_cards_screen.dart',
+    ],
   ),
   NeonDemo(
     title: 'Bio Scanner',
@@ -47,6 +64,7 @@ const List<NeonDemo> neonDemos = [
     icon: Icons.qr_code_2,
     route: '/scan',
     color: NeonColors.green,
+    sources: ['pages/neon_scan_screen.dart', 'widgets/neon_glass_card.dart'],
   ),
   NeonDemo(
     title: 'Liquid Energy',
@@ -54,6 +72,7 @@ const List<NeonDemo> neonDemos = [
     icon: Icons.water_drop,
     route: '/energy',
     color: NeonColors.purple,
+    sources: ['pages/liquid_energy_screen.dart'],
   ),
   NeonDemo(
     title: 'Particle Field',
@@ -61,6 +80,7 @@ const List<NeonDemo> neonDemos = [
     icon: Icons.blur_on,
     route: '/particles',
     color: NeonColors.orange,
+    sources: ['pages/neon_particle_screen.dart'],
   ),
   NeonDemo(
     title: 'Waves',
@@ -68,6 +88,7 @@ const List<NeonDemo> neonDemos = [
     icon: Icons.waves,
     route: '/waves',
     color: NeonColors.lime,
+    sources: ['pages/neon_wave_screen.dart'],
   ),
   NeonDemo(
     title: 'Neon Rings',
@@ -75,6 +96,7 @@ const List<NeonDemo> neonDemos = [
     icon: Icons.radio_button_checked,
     route: '/rings',
     color: NeonColors.pink,
+    sources: ['pages/neon_ring_screen.dart'],
   ),
   NeonDemo(
     title: 'Void Drift',
@@ -82,6 +104,7 @@ const List<NeonDemo> neonDemos = [
     icon: Icons.auto_awesome,
     route: '/void',
     color: NeonColors.yellow,
+    sources: ['pages/neon_background_screen.dart'],
   ),
 ];
 

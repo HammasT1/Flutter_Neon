@@ -26,7 +26,7 @@ void main() {
 void configureFonts() {
   GoogleFonts.config.allowRuntimeFetching = false;
   LicenseRegistry.addLicense(() async* {
-    for (final font in const ['orbitron', 'exo2']) {
+    for (final font in const ['orbitron', 'exo2', 'jetbrainsmono']) {
       final license = await rootBundle.loadString(
         'assets/google_fonts/OFL-$font.txt',
       );

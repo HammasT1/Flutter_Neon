@@ -3,8 +3,8 @@ import 'dart:math' as math;
 
 import '../../../../core/theme/neon_styles.dart';
 import '../../../../core/widgets/glass_panel.dart';
-import '../../../../core/widgets/neon_scaffold.dart';
 import '../demo_catalog.dart';
+import '../widgets/demo_scaffold.dart';
 
 class NeonRingScreen extends StatefulWidget {
   const NeonRingScreen({super.key});
@@ -35,10 +35,8 @@ class _NeonRingScreenState extends State<NeonRingScreen>
   @override
   Widget build(BuildContext context) {
     final accent = demoFor('/rings').color;
-    return NeonScaffold(
-      title: demoFor('/rings').title,
-      heroTag: '/rings',
-      accent: accent,
+    return DemoScaffold(
+      route: '/rings',
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
